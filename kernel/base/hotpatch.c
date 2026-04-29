@@ -81,7 +81,7 @@ static int hotpatch_cb(void *arg)
     int i, ret = 0;
     struct hotpatch_t *pp = arg;
     int index = atomic_inc_return(&pp->index);
-    if (!index || index == num_online_cpus()) {
+    if (!index || index == 1) {
         for (i = 0; ret == 0 && i < pp->cnt; ++i)
             ret = hotpatch_nosync(pp->addrs[i], pp->values[i]);
 
